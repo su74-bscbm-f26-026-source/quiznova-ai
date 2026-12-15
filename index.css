@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Aurora Study Desk — QuizNova AI design tokens
+   Midnight Navy #101A38 | Indigo #3730A3 | Cyan #0891B2
+   Mint #34D399 | Ice White #F5F8FF | Slate Grey #475569
+------------------------------------------------------------------- */
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy: #101a38;
+  --color-brand: #3730a3;
+  --color-aqua: #0891b2;
+  --color-mint: #34d399;
+  --color-ice: #f5f8ff;
+  --color-ink: #475569;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-ice);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Visible keyboard focus for accessibility */
+:focus-visible {
+  outline: 3px solid #0891b2;
+  outline-offset: 2px;
+}
+
+/* Aurora gradient used in the hero and footer */
+.aurora-bg {
+  background:
+    radial-gradient(60% 80% at 15% 10%, rgba(8, 145, 178, 0.45) 0%, transparent 60%),
+    radial-gradient(50% 70% at 85% 20%, rgba(55, 48, 163, 0.6) 0%, transparent 60%),
+    radial-gradient(40% 60% at 60% 100%, rgba(52, 211, 153, 0.22) 0%, transparent 60%),
+    #101a38;
+}
+
+/* Flashcard flip animation */
+.flip-scene {
+  perspective: 1200px;
+}
+.flip-card {
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transform-style: preserve-3d;
+}
+.flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+/* Small entrance animation */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.rise-in {
+  animation: rise-in 0.45s ease both;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Printing: the app (#root) is hidden and only .print-root is printed.
+------------------------------------------------------------------- */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  #root {
+    display: none !important;
+  }
+  .print-root {
+    display: block !important;
+    color: #000 !important;
+  }
+  .page-break {
+    break-after: page;
+  }
+  .avoid-break {
+    break-inside: avoid;
+  }
+}

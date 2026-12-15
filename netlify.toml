@@ -1,0 +1,15 @@
+# QuizNova AI — Netlify configuration
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Hono API lives in netlify/server (index.ts -> /api/*)
+[functions]
+  directory = "netlify/server"
+  node_bundler = "esbuild"
+
+# Single-page app fallback (the app itself uses #/hash routes)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
